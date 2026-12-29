@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#57b9f2" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Juicescapes: slice 3D fruit, drop it all into the grinder and turn it into juice. A relaxing physics puzzle." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%89%3C/text%3E%3C/svg%3E" />
+    <title>Juicescapes — Slice &amp; Sip</title>
+    <style>
+      /* Only transforms and opacity move here: they keep running while scripts block the page. */
+      #boot { position: fixed; inset: 0; z-index: 80; overflow: hidden; background: #57b9f2; transition: opacity .55s ease, transform .55s ease; --p: 0; }
+      #boot.done { opacity: 0; transform: scale(1.06); pointer-events: none; }
+      #boot .wide { position: absolute; inset: -6%; width: 112%; height: 112%; max-width: none; object-fit: cover; filter: blur(18px); display: none; }
+      #boot .art { position: absolute; left: 50%; top: 0; height: 100%; aspect-ratio: 9 / 16; min-width: 100%; transform: translateX(-50%); }
+      #boot .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #boot .back { animation: b-far 9s ease-in-out infinite alternate; }
+      #boot .hero { transform-origin: 50% 83%; animation: b-hero 1.9s ease-in-out infinite; }
+      #boot .front { transform-origin: 50% 100%; animation: b-near 6s ease-in-out infinite alternate; }
+      #boot .shade { position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(transparent, rgba(16, 60, 10, .62)); }
+      #boot .logo { position: absolute; left: 50%; top: max(2.5%, env(safe-area-inset-top)); width: min(82vw, 44vh, 420px); transform: translateX(-50%); }
+      #boot .logo img { display: block; width: 100%; height: auto; animation: b-logo 3.2s ease-in-out infinite; }
+      #boot i { position: absolute; top: -6%; width: 15px; height: 9px; border-radius: 100% 0; background: #9be23f; animation: b-leaf 9s linear infinite; }
+      #boot .foot { position: absolute; inset: auto 0 max(26px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 24px; }
+      #boot .bar { position: relative; width: min(78vw, 330px); height: 22px; border-radius: 99px; overflow: hidden; background: rgba(20, 50, 10, .55); box-shadow: 0 0 0 3px #fff, 0 5px 14px rgba(0, 30, 0, .35); }
+      #boot .bar b { position: absolute; inset: 3px; border-radius: 99px; overflow: hidden; }
+      #boot .bar b::before { content: ""; position: absolute; inset: 0; border-radius: 99px; background: linear-gradient(#ffe36b, #ff9a14 60%, #f57f05); transform: translateX(calc((var(--p) - 1) * 100%)); transition: transform .7s cubic-bezier(.3, .7, .3, 1); }
+      #boot .bar b::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 34%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .5), transparent); animation: b-shine 1.7s ease-in-out infinite; }
+      #boot p { margin: 0; min-height: 40px; max-width: 320px; text-align: center; color: #fff; font: 800 15px/1.3 "Nunito Variable", Nunito, system-ui, sans-serif; text-shadow: 0 1px 3px rgba(0, 40, 0, .7); }
+      @keyframes b-far { from { transform: scale(1.02); } to { transform: scale(1.07) translateY(-.6%); } }
+      @keyframes b-hero { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(.988, 1.018) rotate(.7deg); } }
+      @keyframes b-near { from { transform: translateX(-.8%) scale(1.03); } to { transform: translateX(.8%) scale(1.05); } }
+      @keyframes b-logo { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+      @keyframes b-leaf { from { transform: translate(0, 0) rotate(0); } to { transform: translate(-22vw, 112vh) rotate(620deg); } }
+      @keyframes b-shine { from { transform: translateX(-120%); } to { transform: translateX(330%); } }
+      @media (min-aspect-ratio: 3 / 4) { #boot .wide { display: block; } #boot .art { min-width: 0; -webkit-mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent); mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent); } }
+      @media (prefers-reduced-motion: reduce) { #boot *, #boot *::after { animation: none !important; } }
+    </style>
+    <script type="module" crossorigin src="./assets/index-Bk_UKVbq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUhRAzTc.css">
+  </head>
+  <body>
+    <div id="boot" role="progressbar" aria-label="Loading Juicescapes">
+      <img class="wide" src="./assets/back-DEI-jZCY.webp" alt="" />
+      <div class="art">
+        <img class="back" src="./assets/back-DEI-jZCY.webp" alt="" />
+        <img class="hero" src="./assets/hero-zxp6eNkz.webp" alt="" />
+        <img class="front" src="./assets/front-CvJpem3Q.webp" alt="" />
+      </div>
+      <i style="left: 18%; animation-delay: -1s"></i><i style="left: 46%; animation-delay: -5s; background: #ff9fc6"></i><i style="left: 72%; animation-delay: -3s"></i><i style="left: 92%; animation-delay: -7s; background: #ffd34d"></i>
+      <div class="shade"></div>
+      <div class="logo"><img src="./assets/logo-Dr5D0yTT.webp" width="1654" height="1040" alt="Juicescapes: slice &amp; sip" /></div>
+      <div class="foot">
+        <p id="boot-tip"></p>
+        <div class="bar"><b></b></div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script>
+      const tips = ["Slide over ripe crops to harvest them all at once!", "Stars from puzzles bring the farm back to life.", "Market orders can pay you with boosters.", "One long cut drops more fruit than three short ones.", "Cut low and let gravity do the work.", "Feed the animals and come back for a surprise."];
+      document.getElementById("boot-tip").textContent = tips[(Math.random() * tips.length) | 0];
+    </script>
+  </body>
+</html>
